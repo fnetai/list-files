@@ -1,17 +1,18 @@
 # @fnet/list-files
 
-The main purpose of the '@fnet/list-files' project is to provide a convenient and effective mechanism for listing files in a particular directory on the user's system. This is achieved by utilizing the 'glob-all' module, renowned for its capacity to handle patterns ("globs") and to explore directories (even recursively), so that it can retrieve and list files that match a certain criterion. 
+The `@fnet/list-files` module is a code project intended for the synchronization and organization of matched files within a specified directory. The operation and functionality of the code are based on a set of predefined patterns or a customizable pattern that matches files in a designated directory.
 
-The project's primary functionality could be understood in terms of its configurability and versatility. It allows the user to define the properties of the files to be listed via pattern-matching, and it caters to wide-ranging user requirements. 
+## **Main Purpose and Functionality**
 
-- **Directory ('dir')**: By default, the project is set to list files from the current working directory of the user. But one can designate a different directory path if the listing needs to be done elsewhere.
-  
-- **Pattern ('pattern')**: This feature allows the user to specify file(s) of interest through a pattern. For instance, '*.txt' will prompt the program to list all text files in the specified directory only. 
+The main purpose of the `@fnet/list-files` module is to provide an effective way to search for and match files in a specified directory. The code utilizes an object that defines the directory to search in, the pattern or patterns to match files against, excluding directories from the results, and the inclusion of hidden files. 
 
-- **No Directory ('nodir')**: If this option is set to true, the program will only list files, excluding directories entirely from the list. This is set to false by default, meaning, otherwise, it lists both files and directories.
+The primary function of this code is performed by the `index` function. It takes an object as an argument, where the object potentially contains four properties: `dir`, `pattern`, `nodir`, and `dot`. 
 
-- **Dot ('dot')**: With the 'dot' option on (true), the tool will include in its listing even the files that are typically hidden in common applications (i.e., the ones starting with a '.' character). 
+- **dir:** This specifies the directory where the search is to take place. If there is no directory specified, the search takes place in the current working directory by default. 
+- **pattern:** This is an essential feature as it determines the criteria for file matching. The input could either be a single pattern or an array of patterns. If no pattern is specified, the default pattern used is "*". Therefore, without a specific input, all files in the designated directory will be included in the search results.
+- **nodir:** This option determines whether directories should be excluded from the results. Its default value is `false`, meaning directories are included.
+- **dot:** This option decides if hidden files should be included in the search results. By default, this is set to `false` indicating that hidden files are excluded.
 
-The script uses a synchronous method to perform its operation, meaning the results will be returned only after complete execution, ensuring total accuracy and completeness.
+These properties are packaged as options and interfaced with the `globSync` function to achieve the task of finding matching files in the designated directory. The returned result from this function is an array of matched file paths. 
 
-In summary, '@fnet/list-files' is a practical node module for users to accurately and flexibly retrieve and list files in their systems based on specific parameters and patterns. It represents an indispensable utility for anyone who needs to navigate, manipulate or retrieve files in their systems in an optimized, accurate, and user-friendly fashion.
+In essence, the `@fnet/list-files` code proves useful in simplifying file organization and ensuring easy file matching based on specific parameters. It leverages the glob-based pattern matching to give users control and flexibility over file searches within their directories.
