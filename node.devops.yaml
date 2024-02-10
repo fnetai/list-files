@@ -1,0 +1,13 @@
+targets:
+  - name: npm
+    enabled: true
+    params:
+      bin: fnet-list-files
+      name: "@flownet/lib-list-files"
+      version: 0.1.17
+  - name: npm
+    enabled: true
+    params:
+      bin: fnet-list-files
+      name: "@fnet/list-files"
+      version: 0.1.17

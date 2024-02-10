@@ -1,0 +1,29 @@
+name: list-files
+npm::name: "@fnet/list-files"
+
+s::repo.url: https://gitlab.com/fnetai/list-files.git
+
+s::features.rollup.iife: false
+s::features.app: false
+
+inputs:
+  - name: dir
+    type: string
+    describe: Directory to search
+    short: d
+
+  - name: pattern
+    type: string
+    describe: Glob pattern to match
+    default: "*"
+    short: p
+
+  - name: nodir
+    type: boolean
+    describe: Do not return directories
+    default: false
+
+  - name: dot
+    type: boolean
+    describe: Include dot files
+    default: false
