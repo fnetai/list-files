@@ -27,3 +27,26 @@ inputs:
     type: boolean
     describe: Include dot files
     default: false
+
+  - name: ignore
+    type: string
+    describe: Glob pattern to ignore
+    alias: i
+  
+  - name: absolute
+    type: boolean
+    describe: Return absolute paths
+    default: false
+    alias: a
+
+  - name: follow
+    type: boolean
+    describe: Follow symlinks
+    default: false
+    alias: f
+
+  - name: matchBase
+    type: boolean
+    describe: Match base name
+    default: false
+    alias: m
