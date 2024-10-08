@@ -3,34 +3,40 @@ type: object
 properties:
   dir:
     type: string
-    description: The directory to search within. Defaults to the current working directory.
+    description: Directory to start the search in
+    default: default
   pattern:
     type:
       - string
       - array
     items:
       type: string
-    description: The glob pattern to match files against. Defaults to "*".
+    description: Pattern or list of patterns to match files against
+    default: "*"
   nodir:
     type: boolean
-    description: Exclude directories from matching. Defaults to false.
+    description: If true, do not match directories
+    default: false
   dot:
     type: boolean
-    description: Include dotfiles when matching. Defaults to false.
+    description: If true, include dot files (files starting with .)
+    default: false
   ignore:
     type:
       - string
       - array
     items:
       type: string
-    description: Patterns to exclude from matching.
+    description: Pattern or list of patterns of files to ignore
   absolute:
     type: boolean
-    description: Return absolute paths. Defaults to false.
+    description: If true, return absolute paths
+    default: false
   matchBase:
     type: boolean
-    description: Perform a basename match if the pattern does not contain a slash. Defaults to false.
+    description: If true, allow patterns to match against basename of file
+    default: false
   follow:
     type: boolean
-    description: Follow symbolic links. Defaults to false.
-required: []
+    description: Follow symlinked directories when expanding patterns
+    default: false
