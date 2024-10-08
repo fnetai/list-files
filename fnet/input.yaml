@@ -1,0 +1,36 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+type: object
+properties:
+  dir:
+    type: string
+    description: The directory to search within. Defaults to the current working directory.
+  pattern:
+    type:
+      - string
+      - array
+    items:
+      type: string
+    description: The glob pattern to match files against. Defaults to "*".
+  nodir:
+    type: boolean
+    description: Exclude directories from matching. Defaults to false.
+  dot:
+    type: boolean
+    description: Include dotfiles when matching. Defaults to false.
+  ignore:
+    type:
+      - string
+      - array
+    items:
+      type: string
+    description: Patterns to exclude from matching.
+  absolute:
+    type: boolean
+    description: Return absolute paths. Defaults to false.
+  matchBase:
+    type: boolean
+    description: Perform a basename match if the pattern does not contain a slash. Defaults to false.
+  follow:
+    type: boolean
+    description: Follow symbolic links. Defaults to false.
+required: []

@@ -1,52 +1,11 @@
 name: list-files
-npm::name: "@fnet/list-files"
 
+npm::name: "@fnet/list-files"
+npm::author: "Gultekin Boyraz <gultekinboyraz@gmail.com>"
 s::repo.url: https://gitlab.com/fnetai/list-files.git
 
-s::features.rollup.iife: false
-s::features.app: false
+input: g::file://fnet/input.yaml
 
-inputs:
-  - name: dir
-    type: string
-    describe: Directory to search
-    alias: d
-
-  - name: pattern
-    type: string
-    describe: Glob pattern to match
-    default: "*"
-    alias: p
-
-  - name: nodir
-    type: boolean
-    describe: Do not return directories
-    default: false
-
-  - name: dot
-    type: boolean
-    describe: Include dot files
-    default: false
-
-  - name: ignore
-    type: string
-    describe: Glob pattern to ignore
-    alias: i
-  
-  - name: absolute
-    type: boolean
-    describe: Return absolute paths
-    default: false
-    alias: a
-
-  - name: follow
-    type: boolean
-    describe: Follow symlinks
-    default: false
-    alias: f
-
-  - name: matchBase
-    type: boolean
-    describe: Match base name
-    default: false
-    alias: m
+features:
+  app: false
+  iife: false

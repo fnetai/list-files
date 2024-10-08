@@ -1,18 +1,21 @@
 # @fnet/list-files
 
-The `@fnet/list-files` module is a code project intended for the synchronization and organization of matched files within a specified directory. The operation and functionality of the code are based on a set of predefined patterns or a customizable pattern that matches files in a designated directory.
+This project is a simple utility that helps users list files in a directory based on given patterns and options. It's designed for ease of use, allowing users to specify search patterns and filters to refine their results. The utility leverages the `glob` library to search for files that match specified criteria.
 
-## **Main Purpose and Functionality**
+## How It Works
 
-The main purpose of the `@fnet/list-files` module is to provide an effective way to search for and match files in a specified directory. The code utilizes an object that defines the directory to search in, the pattern or patterns to match files against, excluding directories from the results, and the inclusion of hidden files. 
+The utility provides a function that takes several parameters, including the directory to search in, the pattern for matching filenames, and options to control various aspects of the search, such as whether to consider dotfiles or directories. The function then returns a list of file paths that match the given pattern and options.
 
-The primary function of this code is performed by the `index` function. It takes an object as an argument, where the object potentially contains four properties: `dir`, `pattern`, `nodir`, and `dot`. 
+## Key Features
 
-- **dir:** This specifies the directory where the search is to take place. If there is no directory specified, the search takes place in the current working directory by default. 
-- **pattern:** This is an essential feature as it determines the criteria for file matching. The input could either be a single pattern or an array of patterns. If no pattern is specified, the default pattern used is "*". Therefore, without a specific input, all files in the designated directory will be included in the search results.
-- **nodir:** This option determines whether directories should be excluded from the results. Its default value is `false`, meaning directories are included.
-- **dot:** This option decides if hidden files should be included in the search results. By default, this is set to `false` indicating that hidden files are excluded.
+- **Customizable Search Patterns**: Specify custom patterns to match filenames in the target directory.
+- **Directory Specification**: Define which directory to search, defaulting to the current working directory.
+- **Dotfile Inclusion**: Option to include or exclude dotfiles in the search results.
+- **Directory Filtering**: Choose whether to include directories in the search results.
+- **Path Customization**: Option to return absolute file paths instead of relative ones.
+- **Base Matching**: Enables pattern matching based on the file name regardless of the directory path.
+- **Symlink Handling**: Option to follow symbolic links during the search.
 
-These properties are packaged as options and interfaced with the `globSync` function to achieve the task of finding matching files in the designated directory. The returned result from this function is an array of matched file paths. 
+## Conclusion
 
-In essence, the `@fnet/list-files` code proves useful in simplifying file organization and ensuring easy file matching based on specific parameters. It leverages the glob-based pattern matching to give users control and flexibility over file searches within their directories.
+This utility provides a straightforward and flexible way to list files in a directory based on user-defined criteria. It supports various options to refine and customize the search, making it a useful tool for managing file searches in a simple and efficient manner.
