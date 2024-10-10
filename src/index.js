@@ -1,15 +1,21 @@
 import { globSync } from 'glob';
+import path from "node:path";
 
+// @ai: Parameters are same as 'glob' nmp package. So we can use the same documentation.
 export default ({
-  dir = process.cwd(),
+  dir,
   pattern = "*",
   nodir = false,
-  dot = false,
-  ignore,
+  dot = true,
+  ignore=[],
   absolute = false,
   matchBase = false,
   follow = false
 }) => {
+
+  dir = dir || process.cwd();
+  dir = path.resolve(dir);
+
   // Converts a single pattern string into an array.
   if (pattern && !Array.isArray(pattern)) pattern = [pattern];
   else pattern = pattern || ["*"];
@@ -20,5 +26,7 @@ export default ({
 
   const options = { cwd: dir, nodir, dot, ignore, absolute, matchBase, follow };
 
-  return globSync(pattern, options);
+  const result = globSync(pattern, options);
+
+  return result;
 };

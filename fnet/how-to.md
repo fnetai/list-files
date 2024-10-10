@@ -1,12 +1,12 @@
-# Developer Guide for @fnet/list-files
+# @fnet/list-files Development Guide
 
 ## Overview
 
-The `@fnet/list-files` library is designed to help developers list files within a directory based on specified patterns. It offers a simple and flexible API that allows you to search for files using various matching criteria efficiently. With this library, you can quickly gather file paths from directories with options to refine your search by matching patterns, ignoring certain files, and controlling the output format.
+The `@fnet/list-files` library provides a simple way to list files within a directory based on specific patterns. It uses the pattern matching capabilities to filter files, making it easy for developers to locate files that match certain criteria. By utilizing this library, developers can efficiently navigate through directories and retrieve a list of files that meet their specified conditions.
 
 ## Installation
 
-To use the `@fnet/list-files` library in your project, you can install it using npm or yarn:
+To install the `@fnet/list-files` library, use either npm or yarn:
 
 ```bash
 npm install @fnet/list-files
@@ -20,68 +20,50 @@ yarn add @fnet/list-files
 
 ## Usage
 
-The core functionality of `@fnet/list-files` is provided through its default export function. Here’s how you can use it to list files in your project:
+To use the `@fnet/list-files` library, import the default function and specify your directory and pattern preferences. The function returns an array of file paths that match the given patterns.
+
+### Example Usage
+
+Below are some typical use cases demonstrating how to use the library:
+
+#### Example 1: List all files in the current directory
 
 ```javascript
-// Import the default function from the @fnet/list-files library
 import listFiles from '@fnet/list-files';
 
-// Use the function to list files in the current directory
-const files = listFiles({
-  dir: '/path/to/directory',  // Directory path
-  pattern: '*.js',            // Pattern to match e.g., JavaScript files
-  ignore: 'node_modules/**',  // Patterns to ignore
-  nodir: true,                // Exclude directories from the results
-  absolute: true,             // Return absolute paths
-});
-
-// Output the list of files found
+const files = listFiles({ dir: './' });
 console.log(files);
 ```
 
-## Examples
-
-Here are some example use cases showcasing the core functionality of `@fnet/list-files`:
-
-### Example 1: List all files in a directory
+#### Example 2: List all JavaScript files in a specific directory
 
 ```javascript
-// List all files in the current working directory
-const allFiles = listFiles();
-console.log(allFiles);
-```
+import listFiles from '@fnet/list-files';
 
-### Example 2: List files with specific extension
-
-```javascript
-// List all .js files in a specified directory
-const jsFiles = listFiles({
-  dir: '/projects/my-app',
-  pattern: '*.js'
-});
+const jsFiles = listFiles({ dir: './src', pattern: '*.js' });
 console.log(jsFiles);
 ```
 
-### Example 3: Ignore specific directories
+#### Example 3: Include hidden files in the search
 
 ```javascript
-// List all files except those in the node_modules directory
-const filesExcludingNodeModules = listFiles({
-  ignore: 'node_modules/**'
-});
-console.log(filesExcludingNodeModules);
+import listFiles from '@fnet/list-files';
+
+const allFilesIncludingHidden = listFiles({ dir: './', dot: true });
+console.log(allFilesIncludingHidden);
 ```
 
-### Example 4: Retrieve absolute file paths
+#### Example 4: Ignore specific files and directories
 
 ```javascript
-// Retrieve absolute paths of all files
-const absolutePaths = listFiles({
-  absolute: true
-});
-console.log(absolutePaths);
+import listFiles from '@fnet/list-files';
+
+const filteredFiles = listFiles({ dir: './', ignore: ['node_modules', '*.test.js'] });
+console.log(filteredFiles);
 ```
 
 ## Acknowledgement
 
-This library is built on top of the `glob` package, which provides the core functionality for pattern matching within file systems. We acknowledge the contributions of the maintainers and contributors of the `glob` package.
+Acknowledgement is not required for this library, as it is an independent project. However, if it uses any external libraries internally, such as the `glob` package, these dependencies are managed automatically when installing `@fnet/list-files`. 
+
+This guide focuses on the practical usage of `@fnet/list-files`, providing clear examples to help you integrate it into your projects effortlessly.
