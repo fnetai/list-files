@@ -1,42 +1,41 @@
 $schema: "https://json-schema.org/draft/2020-12/schema"
+title: DirectoryGlobSchema
+description: Schema for directory globbing function arguments
 type: object
 properties:
   dir:
     type: string
-    description: "The directory to search from; defaults to current working directory if not provided."
+    description: Root directory for glob pattern matching; defaults to the current working directory.
   pattern:
-    type: 
-      - string
-      - array
+    type: [string, array]
     items:
       type: string
-    default: ["*"]
-    description: "Glob pattern(s) to match filenames."
+    description: Glob pattern(s) to match files.
+    default: "*"
   nodir:
     type: boolean
+    description: If true, matches will exclude directories.
     default: false
-    description: "If true, directories will not match any pattern."
   dot:
     type: boolean
+    description: If true, files/directories starting with '.' will be matched.
     default: true
-    description: "If true, dot files (files beginning with a '.') are matched."
   ignore:
-    type:
-      - string
-      - array
+    type: [string, array]
     items:
       type: string
+    description: Glob pattern(s) to exclude files.
     default: []
-    description: "One or more glob patterns to exclude matches."
   absolute:
     type: boolean
+    description: If true, returns absolute paths.
     default: false
-    description: "If true, returns absolute paths for matched files."
   matchBase:
     type: boolean
+    description: If true, patterns without slashes will match against the basename.
     default: false
-    description: "If true, patterns without slashes will be matched against the basename of the path if it contains slashes."
   follow:
     type: boolean
+    description: If true, symbolic links will be followed.
     default: false
-    description: "If true, follows symbolic links during pattern matching."
+required: []

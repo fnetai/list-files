@@ -1,6 +1,6 @@
 name: list-files
 
-npm::name: "@fnet/list-files"
+ai::name: "@fnet/list-files"
 npm::author: "Gultekin Boyraz <gultekinboyraz@gmail.com>"
 s::repo.url: https://gitlab.com/fnetai/list-files.git
 

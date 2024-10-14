@@ -1,12 +1,12 @@
-# @fnet/list-files Development Guide
+# Developer Guide for @fnet/list-files
 
 ## Overview
 
-The `@fnet/list-files` library provides a simple way to list files within a directory based on specific patterns. It uses the pattern matching capabilities to filter files, making it easy for developers to locate files that match certain criteria. By utilizing this library, developers can efficiently navigate through directories and retrieve a list of files that meet their specified conditions.
+The `@fnet/list-files` library is a simple tool designed to help developers list files in a specified directory matching given patterns. It leverages the familiar glob pattern syntax to allow users to flexibly filter the files they are interested in. The primary function exported by this library, `index`, lets you specify patterns and options to customize the file listing process, making it easy to integrate into file management tasks.
 
 ## Installation
 
-To install the `@fnet/list-files` library, use either npm or yarn:
+To use the `@fnet/list-files` library in your project, install it via npm or yarn:
 
 ```bash
 npm install @fnet/list-files
@@ -20,50 +20,78 @@ yarn add @fnet/list-files
 
 ## Usage
 
-To use the `@fnet/list-files` library, import the default function and specify your directory and pattern preferences. The function returns an array of file paths that match the given patterns.
+### Basic Example
 
-### Example Usage
-
-Below are some typical use cases demonstrating how to use the library:
-
-#### Example 1: List all files in the current directory
+Start by importing the `index` function from the `@fnet/list-files` library. You can use this function to list files in a directory based on your specified pattern and options.
 
 ```javascript
 import listFiles from '@fnet/list-files';
 
-const files = listFiles({ dir: './' });
-console.log(files);
+const files = listFiles({
+  dir: './src',      // Directory to search in
+  pattern: '*.js',   // Pattern to match JavaScript files
+});
+
+console.log(files); // Outputs list of JavaScript files in the './src' directory
 ```
 
-#### Example 2: List all JavaScript files in a specific directory
+### Customizing Options
+
+You can further customize the search by using additional options like `nodir`, `dot`, `ignore`, `absolute`, `matchBase`, and `follow`. Each of these options influences how files are listed:
+
+- `nodir`: When set to `true`, directories will not be included in the results.
+- `dot`: Include files starting with a dot (e.g., `.gitignore`). Defaults to `true`.
+- `ignore`: Patterns to exclude from the results.
+- `absolute`: Outputs absolute paths if set to `true`.
+- `matchBase`: When `true`, matches a pattern to a file path's basename.
+- `follow`: Follows symbolic links if set to `true`.
+
+### Advanced Example
 
 ```javascript
 import listFiles from '@fnet/list-files';
 
-const jsFiles = listFiles({ dir: './src', pattern: '*.js' });
-console.log(jsFiles);
+// Search for all files except ignored ones, include dotfiles, and provide absolute paths
+const files = listFiles({
+  dir: './src',        // Directory to search in
+  pattern: '**/*.js',  // Pattern to match all JavaScript files recursively
+  ignore: 'node_modules/**',  // Ignore files in the node_modules directory
+  dot: true,           // Include dotfiles
+  absolute: true,      // Return absolute file paths
+});
+
+console.log(files); // Outputs absolute paths of all matching JavaScript files
 ```
 
-#### Example 3: Include hidden files in the search
+## Examples
+
+### Listing All Files in a Directory
 
 ```javascript
 import listFiles from '@fnet/list-files';
 
-const allFilesIncludingHidden = listFiles({ dir: './', dot: true });
-console.log(allFilesIncludingHidden);
+const allFiles = listFiles({
+  dir: '/my-project',
+  pattern: '**/*', // Match all files and subdirectories
+});
+
+console.log(allFiles);
 ```
 
-#### Example 4: Ignore specific files and directories
+### Ignoring Specific File Types
 
 ```javascript
 import listFiles from '@fnet/list-files';
 
-const filteredFiles = listFiles({ dir: './', ignore: ['node_modules', '*.test.js'] });
-console.log(filteredFiles);
+const filesWithoutImages = listFiles({
+  dir: '/my-project',
+  pattern: '**/*',
+  ignore: ['**/*.png', '**/*.jpg'], // Ignore image files
+});
+
+console.log(filesWithoutImages);
 ```
 
 ## Acknowledgement
 
-Acknowledgement is not required for this library, as it is an independent project. However, if it uses any external libraries internally, such as the `glob` package, these dependencies are managed automatically when installing `@fnet/list-files`. 
-
-This guide focuses on the practical usage of `@fnet/list-files`, providing clear examples to help you integrate it into your projects effortlessly.
+The `@fnet/list-files` library uses `glob`, a well-known pattern-matching library, to perform its file search operations, allowing it to leverage powerful and flexible pattern matching capabilities.

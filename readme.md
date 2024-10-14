@@ -1,21 +1,22 @@
 # @fnet/list-files
 
-This project is a simple utility designed to help users list files within a specified directory using a flexible pattern matching approach. It provides a straightforward way to search and retrieve file paths, which can be useful in various contexts, such as file management, data processing, or automation tasks.
+This project is a simple utility designed to list files matching specified patterns within a directory. It is primarily used to retrieve an array of file paths based on the defined criteria, supporting versatile pattern matching with additional options to customize the search. It leverages the functionality provided by the 'glob' library to achieve this.
 
 ## How It Works
 
-The utility leverages the 'glob' pattern matching library to search for files within a given directory. Users can specify a directory and a pattern to match against filenames. The tool then processes the directory and returns a list of file paths that meet the criteria, allowing for easy access and usage.
+The utility operates by accepting a directory and a pattern (or patterns) to match files within the specified directory. It resolves the directory path, and then uses these inputs along with several optional parameters to generate a list of file paths that align with the given criteria.
 
 ## Key Features
 
-- **Pattern Matching**: Use glob patterns to specify the types of files you are interested in.
-- **Directory Specification**: Set a base directory to search within or default to the current working directory.
-- **Optional Directory Exclusion**: Choose whether to include or exclude directories from the results.
-- **Dotfiles Handling**: Decide whether dotfiles, such as hidden files in Unix-like systems, should be included in the search.
-- **Absolute vs Relative Paths**: Choose to receive results as absolute paths or relative to the specified directory.
-- **Base Name Matching**: Enable pattern matching based on the basename of each file.
-- **Symlinks Following**: Optionally follow symbolic links in the file system during the search.
+- **Pattern Matching**: Search for files using simple pattern syntax.
+- **Directory Specification**: Specify the directory to search within; defaults to the current working directory if not provided.
+- **Inclusion of Dot Files**: Option to include or exclude dot files (hidden files).
+- **Exclude Directories**: Decide whether to include directories in the results.
+- **Ignore Patterns**: Set patterns to ignore certain files or directories.
+- **Absolute Paths**: Choose whether the returned paths are absolute.
+- **Base Matching**: Match patterns against the basename of the files.
+- **Follow Symbolic Links**: Option to follow symbolic links in the search.
 
 ## Conclusion
 
-The @fnet/list-files utility is a practical and straightforward tool for anyone needing to search and list files based on specific patterns and criteria. Its modest set of configurable options allows users to tailor their file search to specific requirements without overwhelming them with complexity.
+This project provides a straightforward means of listing files via pattern matching, offering flexibility with several configuration options. It serves as a convenient tool for developers needing to work with file lists in Node.js environments, providing functionality akin to that of the 'glob' library.

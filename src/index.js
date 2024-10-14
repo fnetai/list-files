@@ -13,6 +13,7 @@ export default ({
   follow = false
 }) => {
 
+  // set default dir to current working directory if not provided
   dir = dir || process.cwd();
   dir = path.resolve(dir);
 
