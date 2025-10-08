@@ -1,7 +1,7 @@
 npm-default:
   type: npm
   enabled: true
-  version: 0.1.30
+  version: 0.1.31
   params:
     bin: fnet-list-files
     name: "@fnet/list-files"

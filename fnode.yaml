@@ -1,7 +1,6 @@
 name: list-files
 
 ai::name: "@fnet/list-files"
-npm::author: "Gultekin Boyraz <gultekinboyraz@gmail.com>"
 s::repo.url: https://gitlab.com/fnetai/list-files.git
 
 input: g::file://fnet/input.yaml
@@ -9,4 +8,3 @@ input: g::file://fnet/input.yaml
 features:
   dts: true
   app: false
-  iife: false
