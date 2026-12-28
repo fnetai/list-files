@@ -1,0 +1,15 @@
+name: list-files
+
+ai::name: "@fnet/list-files"
+s::repo.url: https://github.com/fnetai/list-files.git
+
+input: g::file://fnet/input.yaml
+
+dependencies:
+  - package: "glob"
+    version: "^11.0"
+
+features:
+  dts: true
+  app: false
+  cjs: true
