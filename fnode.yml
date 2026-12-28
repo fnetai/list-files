@@ -5,6 +5,11 @@ s::repo.url: https://gitlab.com/fnetai/list-files.git
 
 input: g::file://fnet/input.yaml
 
+dependencies:
+  - package: "glob"
+    version: "^11.0"
+
 features:
   dts: true
   app: false
+  cjs: true
